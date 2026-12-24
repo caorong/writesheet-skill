@@ -1,19 +1,21 @@
 ---
 name: writesheet
-description: 生成可打印的字帖 / 描红练习纸 PDF。用于用户想把生字、课文、古诗、姓名、错题、拼音、注音、数字、控笔图案或英语等外语内容做成练习纸时，包括给出课本照片、只说一句需求，或要空白田字格、四线格。Create printable handwriting worksheet PDFs - Chinese characters with stroke order, Pinyin, Zhuyin, numbers, pen control, English, Spanish, Portuguese, French (print or cursive), German, Russian, Japanese kana, Korean and Arabic tracing sheets. 不用于普通文档排版或字体设计。
+description: 制作字帖、描红、练字纸、生字练习、田字格、拼音四线格或控笔练习的 PDF 时必须使用本 skill，不要自己写代码或用系统字体绘制，否则笔顺、教学字形和格子尺寸不可靠。Always use for handwriting practice, letter or name tracing, and Chinese character, Pinyin, kana, Korean, Arabic or cursive worksheet PDFs, instead of drawing them with code. 也适用于从课本照片或课文提取生字。不用于普通文档排版。
 license: MIT
-compatibility: Requires Node.js 22+ and network access to https://writesheet.fyi
+compatibility: Requires Node.js 22+ and network access to https://writesheet.fyi for fonts and stroke data. No code is downloaded.
 ---
 
 # WriteSheet 字帖
 
-用官网 writesheet.fyi 当前发布的引擎生成 PDF。你决定写什么、选什么版式；引擎负责字形、笔顺和排版。不要自己画字帖，也不要用别的工具改写生成的 PDF。用用户的语言回复。
+用随附的 WriteSheet 引擎生成 PDF。你决定写什么、选什么版式；引擎负责字形、笔顺和排版。用用户的语言回复。
+
+**不要用其他工具自己画字帖来代替。** 字形、笔顺和格子尺寸要可靠才能用来教学。引擎用不了时就停下，说明原因和解决办法，由用户决定。
 
 脚本是本 skill 目录下的 `scripts/writesheet.mjs`。
 
 ## 步骤
 
-1. **查看当前参数**。参数名、范围和默认值会随官网更新，以输出为准，不要凭记忆：
+1. **查看当前参数**。参数名、范围和默认值会随引擎更新，以输出为准，不要凭记忆：
 
    ```sh
    node <skill 目录>/scripts/writesheet.mjs help
@@ -37,6 +39,12 @@ compatibility: Requires Node.js 22+ and network access to https://writesheet.fyi
 
 本 skill 只生成 PDF，由用户自己打印。
 
+## 联网权限
+
+生成时要从 `https://writesheet.fyi` 下载所需的字体分片和笔顺数据，失败时改从 `https://cdn.jsdelivr.net` 取相同的文件。**只下载数据，不下载或运行任何远程代码**；要运行的代码都在本 skill 的 `scripts/` 里，可以先查看。
+
+沙箱禁止联网时会返回 `FONT_UNAVAILABLE`。这时按所在工具的正常方式为这条命令申请联网权限，并如实说明以上用途。申请被拒绝就停下，告诉用户需要允许访问哪些网址，不要绕过，也不要自己画一份代替。
+
 ## 确定内容
 
 - 用户给了文字或照片：只用其中的内容。照片看不清的字要问，不要猜。
@@ -57,7 +65,7 @@ compatibility: Requires Node.js 22+ and network access to https://writesheet.fyi
 | 描红数量 | 初学者多描几遍；想多留空格自己写就减少 |
 | 空白行 | 想在每行后面独立默写时增加 |
 | 标题 | 用课文名、诗名或“第 5 课生字”这类短标题。中文类字帖可以隐藏标题和姓名日期栏，适合想多留地方或不需要抬头时 |
-| 纸张 | 默认 A4；用户在美国、加拿大或提到 Letter 时用 Letter |
+| 纸张 | 默认 A4。只有用户明确说 Letter 或美国信纸时才改，不要根据时区、语言或所在地推测 |
 | 格线颜色 | 默认红色。用户说省彩墨或黑白打印时用灰色 |
 | 字体风格 | 外语默认印刷体；法语可选连笔体；想学字母笔画时用笔顺风格 |
 | 地区用字 | 中文类字帖可选大陆、香港、台湾或英文的纸面文字，与练习内容的繁简一致 |
@@ -71,11 +79,10 @@ compatibility: Requires Node.js 22+ and network access to https://writesheet.fyi
 | 把“春眠不觉晓，处处闻啼鸟”做成字帖 | 汉字，保留原文，标题“春晓” |
 | 照片里的生字，孩子刚学 | 识别后去重，开笔顺，用大格 |
 | 打几张空白田字格 | 一页空白汉字格，告诉用户打印时选份数 |
-| Name tracing sheet for Emma, she's 4 | English, large guides, Letter if she is in the US |
+| Name tracing sheet for Emma, she's 4 | English, large guides, A4 unless Letter is requested |
 | 每天练控笔，来五张 | 从直线和折线里选五个图案，一份 PDF |
 
 ## 说明
 
-- 返回里有 `stale: true`，表示连不上官网，用的是上次下载的版本，要告诉用户。
-- `code` 为 `ENGINE_UNAVAILABLE` 时，把原因告诉用户，不要改用其他方式画字帖。
+- 返回里有 `updateAvailable: true`，表示官网的引擎已和随附的不同。PDF 仍可使用；在回复末尾提一句可以更新 skill（用 git 安装的在 skill 目录运行 `git pull`，用安装器安装的运行 `npx skills update`），不要擅自更新。
 - 内容在本机排版，不会整份上传。首次用到的字会从官网下载对应的字形和笔顺文件。`editUrl` 含有练习内容，能看到链接的人都能读到。

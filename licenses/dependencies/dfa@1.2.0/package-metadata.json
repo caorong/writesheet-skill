@@ -1,0 +1,10 @@
+{
+  "name": "dfa",
+  "version": "1.2.0",
+  "author": "Devon Govett <devongovett@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/devongovett/dfa.git"
+  }
+}

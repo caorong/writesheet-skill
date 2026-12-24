@@ -1,0 +1,12 @@
+fontkit 2.0.4
+
+Upstream author metadata: Devon Govett <devongovett@gmail.com>
+Upstream repository at the npm release gitHead:
+https://github.com/foliojs/fontkit/tree/fbf3b9ef21eebd219eb73e666faed573af0fba09
+Published source package:
+https://registry.npmjs.org/fontkit/-/fontkit-2.0.4.tgz
+
+The upstream package.json and README declare MIT. The published package
+does not include a separate LICENSE file or year-bearing copyright notice.
+The declarations are preserved here; standard MIT permission terms are
+provided in MIT-LICENSE.txt. This does not change upstream licensing.

@@ -1,0 +1,16 @@
+brotli 1.3.3
+
+Upstream author metadata: Devon Govett <devongovett@gmail.com>
+Upstream repository at the npm release gitHead:
+https://github.com/devongovett/brotli.js/tree/e36051345f6d27a56e5f39ea70d2f789b8574046
+Published source package:
+https://registry.npmjs.org/brotli/-/brotli-1.3.3.tgz
+
+The upstream package.json and README declare MIT. The published package
+does not include a separate LICENSE file or year-bearing copyright notice.
+The declarations are preserved here; standard MIT permission terms are
+provided in MIT-LICENSE.txt. This does not change upstream licensing.
+
+The Google-derived decoder source additionally carries Apache 2.0 notices.
+See Apache-2.0.txt and GOOGLE-NOTICE.txt; these notices are not replaced
+by the package-wide MIT metadata.
