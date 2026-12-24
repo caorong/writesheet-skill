@@ -23,6 +23,7 @@ test('documented commands work with the published engine', async () => {
     }
     const sheet = JSON.parse(run(['make', '--subject', 'hanzi', '--title', '春晓', '--text-file', '-'], '春眠不觉晓\n'));
     assert.deepEqual(sheet.items, ['春', '眠', '不', '觉', '晓']); assert.deepEqual(sheet.warnings, []);
+    assert.match(sheet.previewUrl, /^https?:\/\/[^/]+\/hanzi\/zh-cn\/\?from=skill#ws=[\w-]+$/);
     assert.equal((await readFile(sheet.file)).subarray(0, 5).toString(), '%PDF-');
     assert.equal(JSON.parse(run(['make', '--subject', 'english', '--text', 'Emma', '--title', 'My name'])).pages, 1);
     assert(JSON.parse(run(['patterns'])).patterns.length > 0);

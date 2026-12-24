@@ -38,7 +38,7 @@ Then ask for a worksheet in your own words.
 - **Layout:** guide size, tracing count, blank rows, guide color, A4 or US Letter
 - **Heading:** your own title, or none on Chinese sheets
 
-Each result includes a link that opens the same sheet on [writesheet.fyi](https://writesheet.fyi) for small changes. Print at **Actual size** or 100% to keep the guides accurate.
+Each result comes with the PDF and a **preview link** that opens the same sheet on [writesheet.fyi](https://writesheet.fyi), where you can check it, adjust the layout and download it again. Print at **Actual size** or 100% to keep the guides accurate.
 
 Check the content before printing. An assistant can misread a photo or pick the wrong Pinyin for a character with several readings.
 
@@ -66,7 +66,7 @@ npx skills update                         # installed with the skills installer
 - All code that runs is in this repository. Nothing executable is downloaded.
 - PDFs are made on your computer. The website receives requests for the fonts and individual character strokes a sheet needs, plus a small version check. If a file cannot be loaded there, the same pinned file is requested from jsDelivr.
 - Your AI provider handles the text and photos you send to the assistant.
-- Edit links contain the practice text. Anyone with the link can read it.
+- Preview links keep the practice text after the `#` sign, which browsers do not send to the website. Anyone with the link can still read it. `?from=skill` only tells the website that a visit came from this skill.
 - Fonts and strokes are cached in `~/.cache/writesheet` (or `$XDG_CACHE_HOME/writesheet`), or in the temporary folder when that is not writable. You can delete them at any time.
 
 ## Use it without an assistant
