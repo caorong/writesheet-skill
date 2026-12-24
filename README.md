@@ -42,17 +42,32 @@ Each result includes a link that opens the same sheet on [writesheet.fyi](https:
 
 Check the content before printing. An assistant can misread a photo or pick the wrong Pinyin for a character with several readings.
 
+## Codex and other sandboxed agents
+
+Codex finds the skill in `~/.agents/skills/writesheet`:
+
+```sh
+git clone https://github.com/caorong/writesheet-skill.git ~/.agents/skills/writesheet
+```
+
+Its sandbox usually blocks network access, so it may ask for permission. Allow `writesheet.fyi`; only fonts and stroke data are downloaded, never code. Without permission the skill should stop rather than draw an imitation.
+
 ## How it stays up to date
 
-This repository holds instructions and a small launcher, not layout code. On each run the launcher asks `https://writesheet.fyi` for the current engine, checks its SHA-256 hash, and runs it on your computer. The website and the engine share the same layout code, so your PDFs match the site. If the site cannot be reached, the last downloaded version is used.
+The skill includes the layout engine in readable form, built from the same code as the website, so PDFs match the site. When the site publishes a different engine, this repository gets a tested pull request, and installed copies tell you that an update is available:
+
+```sh
+git -C ~/.claude/skills/writesheet pull   # installed with git
+npx skills update                         # installed with the skills installer
+```
 
 ## Security and privacy
 
-- The launcher downloads and runs JavaScript from `writesheet.fyi` over HTTPS. The hash catches damaged downloads, but running it means trusting that site. No other site is accepted.
-- PDFs are made on your computer. The website receives requests for the fonts and individual character strokes a sheet needs, not the whole sheet.
+- All code that runs is in this repository. Nothing executable is downloaded.
+- PDFs are made on your computer. The website receives requests for the fonts and individual character strokes a sheet needs, plus a small version check. If a file cannot be loaded there, the same pinned file is requested from jsDelivr.
 - Your AI provider handles the text and photos you send to the assistant.
 - Edit links contain the practice text. Anyone with the link can read it.
-- Downloads are cached in `~/.cache/writesheet` (or `$XDG_CACHE_HOME/writesheet`). You can delete that folder at any time.
+- Fonts and strokes are cached in `~/.cache/writesheet` (or `$XDG_CACHE_HOME/writesheet`), or in the temporary folder when that is not writable. You can delete them at any time.
 
 ## Use it without an assistant
 
@@ -63,8 +78,8 @@ node scripts/writesheet.mjs make --subject english --text "Emma" --title "My nam
 
 ## Development
 
-`npm test` checks the launcher offline with a stand-in website. `npm run test:live` checks this skill against the published engine.
+`npm test` checks the launcher offline with a stand-in website. `npm run test:live` makes sheets with data from the website. `node tools/update-engine.mjs` fetches the published engine.
 
 ## License
 
-[MIT](LICENSE) for this repository. Fonts and stroke data are downloaded from the website under [their own licenses](https://writesheet.fyi/help/en/licenses/).
+[MIT](LICENSE), except the engine, which has [its own notices](THIRD_PARTY_NOTICES.md). Downloaded fonts and stroke data have [separate licenses](https://writesheet.fyi/help/en/licenses/).
