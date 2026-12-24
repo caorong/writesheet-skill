@@ -32407,6 +32407,7 @@ function buildWorksheet(raw, provider) {
 // static/share-state.mjs
 var SHARE_VERSION = 1;
 var SHARE_PARAM = "ws";
+var SHARE_SOURCES = Object.freeze(["skill"]);
 var MAX_SHARE_TOKEN_LENGTH = 16e3;
 var MAX_SHARE_JSON_BYTES = 12e3;
 var MAX_SHARE_URL_LENGTH = 2e4;
@@ -32544,11 +32545,11 @@ function shareUrl(input) {
   if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) fail4("INVALID_URL");
   return url;
 }
-function createShareUrl(baseURL, state) {
+function createShareUrl(baseURL, state, { from } = {}) {
   const url = shareUrl(baseURL);
   url.search = "";
-  url.hash = "";
-  url.searchParams.set(SHARE_PARAM, encodeShareState(state));
+  if (from !== void 0) url.searchParams.set("from", oneOf(from, SHARE_SOURCES));
+  url.hash = `${SHARE_PARAM}=${encodeShareState(state)}`;
   if (url.href.length > MAX_SHARE_URL_LENGTH) fail4("PAYLOAD_TOO_LARGE");
   return url.href;
 }
@@ -32729,16 +32730,16 @@ async function make(args) {
   const chinese = Object.hasOwn(HANZI_TITLES, values.subject);
   if (!chinese && !SUBJECT_IDS.includes(values.subject)) throw new UsageError(`Unknown --subject ${values.subject}`);
   const { pdf, state, route, ...result } = await (chinese ? makeHanzi : makePractice)(values, text, COLORS2[values.color]);
-  let editUrl = null;
+  let previewUrl = null;
   try {
-    editUrl = createShareUrl(new URL(route, site).href, state);
+    previewUrl = createShareUrl(new URL(route, site).href, state, { from: "skill" });
   } catch {
-    result.warnings.push("This sheet is too large for an edit link.");
+    result.warnings.push("This sheet is too large for a preview link.");
   }
   const file = await outputFile(values, result.title);
   await mkdir2(path2.dirname(file), { recursive: true });
   await writeFile2(file, pdf, { flag: values.force ? "w" : "wx" });
-  return { file, subject: values.subject, paper: values.paper, count: result.items.length, ...result, editUrl };
+  return { file, subject: values.subject, paper: values.paper, count: result.items.length, ...result, previewUrl };
 }
 function failure2(error2) {
   const code = error2.code || error2.reason || "FAILED";
