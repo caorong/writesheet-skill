@@ -1,0 +1,13 @@
+{
+  "name": "writesheet-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI agent skill that creates printable handwriting worksheet PDFs with the writesheet.fyi engine.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/launcher.test.mjs",
+    "test:live": "node --test tests/live.test.mjs"
+  }
+}
